@@ -20,7 +20,7 @@ def main():
     option.add_argument("--no-sandbox")
     option.add_argument("--disable-dev-shm-usage")
 
-    service = Service(ChromeDriverManager().install())
+    service = Service('/data/data/com.termux/files/usr/bin/chromedriver')
     driver = webdriver.Chrome(service=service, options=option)
 
 
@@ -28,7 +28,7 @@ def main():
     driver.get("https://www.facebook.com/")
 
     cookies = [ {"name": "c_user", "value": "100050394665203", "domain": ".facebook.com", "path": "/"}, {"name": "datr", "value": "YvTpacfYY7LwcBJYhN6KbWpe", "domain": ".facebook.com", "path": "/"}, {"name": "xs", "value": "8%3ANBTHdPXc_Hqrnw%3A2%3A1777458941%3A-1%3A-1%3A%3AAcyUEQXIKkNOTmrDLjLQ1PoOrzCxUFYT05B7qC1zpg", "domain": ".facebook.com", "path": "/"} ]
-    for cookie in cookies: 
+    for cookie in cookies:
         driver.add_cookie(cookie)
 
     print(driver.title)
@@ -52,8 +52,9 @@ def comment():
     print("Komentar " + str(terkirim) + " berhasil dikirim!")
 
     time.sleep(delay)  # jeda antara komentar
-    driver.refresh() 
-   
+    driver.refresh()
+
+
 # i = int(input("Masukkan jumlah komentar yang diinginkan: "))
 terkirim = 0
 komen = input("Masukkan komentar yang diinginkan: ")
@@ -63,4 +64,4 @@ main()
 for _ in range(jumlah_comment):
     terkirim += 1
     comment()
-    
+
